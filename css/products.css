@@ -1,0 +1,52 @@
+/* products.css: styles used only on products.php. The shared styles are in style.css. */
+
+.products-filters {
+    width: 17%;
+}
+
+.products-main {
+    width: 80%;
+}
+
+.products-filter {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.products-filter-title {
+    margin-bottom: 6px;
+    font-size: 20px;
+    color: var(--blue);
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.check-row input {
+    width: 18px;
+    height: 18px;
+    margin: 0 10px 0 0;
+    accent-color: var(--text);
+}
+
+/* Sort list next to the page title */
+.section-head select {
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.products-search {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-left: 16px;
+    border: 1px solid var(--text);
+}

@@ -1,0 +1,84 @@
+/* shopping.css: styles used only on shopping.php. The shared styles are in style.css. */
+
+.shop-thumbs {
+    width: 15%;
+}
+
+.shop-thumb {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.shop-main-image {
+    position: relative;
+    width: 83%;
+    border: 1px solid var(--line);
+    background: var(--tile);
+}
+
+.shop-info {
+    max-width: 480px;
+}
+
+.shop-title {
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-2);
+}
+
+.shop-title strong {
+    font-size: 24px;
+    color: var(--text);
+}
+
+.shop-info .price-now {
+    margin-top: 8px;
+    font-size: 32px;
+}
+
+.shop-rating {
+    margin-top: 20px;
+    color: var(--text-2);
+}
+
+.shop-star {
+    font-size: 22px;
+    color: var(--line);
+}
+
+.shop-star-on {
+    color: var(--blue);
+}
+
+.shop-color {
+    margin: 20px 0;
+}
+
+.shop-section {
+    margin-top: 70px;
+}
+
+.shop-subtitle {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.shop-specs,
+.shop-specs dd {
+    margin: 0;
+}
+
+.shop-specs div {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.shop-specs dt {
+    width: 140px;
+    color: var(--text-2);
+}
