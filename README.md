@@ -1,6 +1,8 @@
 # ISE311 Term Project - Team 1: Boyner Spor & Outdoor
 
-A small copy of the "Spor & Outdoor" part of boyner.com.tr (Outdoor Ayakkabı), written with PHP, MySQL, HTML, CSS and JavaScript.
+Term project for ISE311 Internet Programming (Atılım University, Fall 2026). A small shop based on the "Spor & Outdoor" part of boyner.com.tr (Outdoor Ayakkabı), written with PHP, MySQL, HTML, CSS and JavaScript.
+
+> Course project only; not affiliated with Boyner.
 
 ## Pages
 
