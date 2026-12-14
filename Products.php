@@ -63,11 +63,11 @@ $count = mysqli_num_rows($result);
 
 <div id="content">
     <a class="back" href="Index.php">&larr; Ana sayfaya dön</a>
-    <h1>Outdoor Ayakkabı</h1>
+    <h1>Outdoor Ayakkabı &amp; Bot</h1>
 
     <!-- Search, filters and sorting -->
     <form method="get" action="Products.php">
-        <input type="text" name="search" placeholder="Ürün adı veya marka">
+        <input type="text" name="search" placeholder="Ürün adı veya marka" value="<?php if (isset($_GET['search'])) { echo $_GET['search']; } ?>">
         <select name="gender">
             <option value="">Cinsiyet: Tümü</option>
             <option value="Kadın" <?php if ($gender == "Kadın") { echo "selected"; } ?>>Kadın</option>
@@ -97,7 +97,7 @@ $count = mysqli_num_rows($result);
             <a href="Shopping.php?id=<?php echo $row['id']; ?>"><img src="images/products/<?php echo $row['image1']; ?>" alt="Ürün görseli"></a>
             <p class="brand"><?php echo $row['brand']; ?></p>
             <p><a href="Shopping.php?id=<?php echo $row['id']; ?>"><?php echo $row['name']; ?></a></p>
-            <p class="price"><?php echo $row['price']; ?> TL</p>
+            <p class="price"><?php echo number_format($row['price'], 2); ?> TL</p>
         </div>
     <?php } ?>
 </div>

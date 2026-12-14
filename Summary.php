@@ -8,33 +8,33 @@ if (!isset($_SESSION['user'])) {
     exit;
 }
 
-// Increase the quantity of a product
+// Increase the quantity of a basket line (the key is product id and size, for example "18_38")
 if (isset($_GET['increase'])) {
-    $id = intval($_GET['increase']);
-    if (isset($_SESSION['basket'][$id])) {
-        $_SESSION['basket'][$id]++;
+    $key = $_GET['increase'];
+    if (isset($_SESSION['basket'][$key])) {
+        $_SESSION['basket'][$key]++;
     }
     header("Location: Summary.php");
     exit;
 }
 
-// Decrease the quantity and remove the product when it reaches 0
+// Decrease the quantity and remove the line when it reaches 0
 if (isset($_GET['decrease'])) {
-    $id = intval($_GET['decrease']);
-    if (isset($_SESSION['basket'][$id])) {
-        $_SESSION['basket'][$id]--;
-        if ($_SESSION['basket'][$id] == 0) {
-            unset($_SESSION['basket'][$id]);
+    $key = $_GET['decrease'];
+    if (isset($_SESSION['basket'][$key])) {
+        $_SESSION['basket'][$key]--;
+        if ($_SESSION['basket'][$key] == 0) {
+            unset($_SESSION['basket'][$key]);
         }
     }
     header("Location: Summary.php");
     exit;
 }
 
-// Delete a product from the basket
+// Delete a line from the basket
 if (isset($_GET['delete'])) {
-    $id = intval($_GET['delete']);
-    unset($_SESSION['basket'][$id]);
+    $key = $_GET['delete'];
+    unset($_SESSION['basket'][$key]);
     header("Location: Summary.php");
     exit;
 }
@@ -80,7 +80,8 @@ $total = 0;
                 <th>İşlem</th>
             </tr>
             <?php
-            foreach ($_SESSION['basket'] as $id => $quantity) {
+            foreach ($_SESSION['basket'] as $key => $quantity) {
+                $id = intval($key);
                 $result = mysqli_query($conn, "SELECT * FROM products WHERE id = $id");
                 $row = mysqli_fetch_assoc($result);
                 $lineTotal = $row['price'] * $quantity;
@@ -89,20 +90,20 @@ $total = 0;
             <tr>
                 <td><img class="basket-photo" src="images/products/<?php echo $row['image1']; ?>" alt="Ürün görseli"></td>
                 <td><strong><?php echo $row['brand']; ?></strong> <?php echo $row['name']; ?></td>
-                <td><?php echo $_SESSION['size'][$id]; ?></td>
-                <td><?php echo $row['price']; ?> TL</td>
+                <td><?php echo $_SESSION['size'][$key]; ?></td>
+                <td><?php echo number_format($row['price'], 2); ?> TL</td>
                 <td>
-                    <a class="amount" href="Summary.php?decrease=<?php echo $id; ?>">-</a>
+                    <a class="amount" href="Summary.php?decrease=<?php echo $key; ?>">-</a>
                     <?php echo $quantity; ?>
-                    <a class="amount" href="Summary.php?increase=<?php echo $id; ?>">+</a>
+                    <a class="amount" href="Summary.php?increase=<?php echo $key; ?>">+</a>
                 </td>
-                <td><?php echo $lineTotal; ?> TL</td>
-                <td><a href="Summary.php?delete=<?php echo $id; ?>">Sil</a></td>
+                <td><?php echo number_format($lineTotal, 2); ?> TL</td>
+                <td><a href="Summary.php?delete=<?php echo $key; ?>">Sil</a></td>
             </tr>
             <?php } ?>
         </table>
 
-        <p class="total">Toplam: <?php echo $total; ?> TL</p>
+        <p class="total">Toplam: <?php echo number_format($total, 2); ?> TL</p>
     <?php } ?>
 </div>
 

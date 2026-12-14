@@ -2,16 +2,12 @@
 -- Import once in phpMyAdmin (Import) or with: mysql -u root < database/boyner.sql
 
 SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS boyner_outdoor CHARACTER SET utf8mb4;
+DROP DATABASE IF EXISTS boyner_outdoor;
+CREATE DATABASE boyner_outdoor CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE boyner_outdoor;
 
--- Tables of the first version of the site, removed if they exist
-DROP TABLE IF EXISTS product_images;
-DROP TABLE IF EXISTS product_sizes;
-DROP TABLE IF EXISTS products;
-DROP TABLE IF EXISTS brands;
-DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS products;
 
 -- Users who can log in (there is no registration page)
 CREATE TABLE users (

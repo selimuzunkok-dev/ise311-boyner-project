@@ -20,14 +20,16 @@ if (mysqli_num_rows($result) == 0) {
 }
 $row = mysqli_fetch_assoc($result);
 
-// Add the selected product to the basket
-if (isset($_POST['size'])) {
-    if (isset($_SESSION['basket'][$id])) {
-        $_SESSION['basket'][$id]++;
+// Add the selected product and size to the basket, for example key "18_38"
+if (isset($_POST['size']) && $_POST['size'] != "") {
+    $size = intval($_POST['size']);
+    $key = $id . "_" . $size;
+    if (isset($_SESSION['basket'][$key])) {
+        $_SESSION['basket'][$key]++;
     } else {
-        $_SESSION['basket'][$id] = 1;
+        $_SESSION['basket'][$key] = 1;
     }
-    $_SESSION['size'][$id] = intval($_POST['size']);
+    $_SESSION['size'][$key] = $size;
     header("Location: Summary.php");
     exit;
 }
@@ -73,7 +75,7 @@ if (isset($_POST['size'])) {
     <div class="half">
         <p class="brand"><?php echo $row['brand']; ?></p>
         <h1><?php echo $row['name']; ?></h1>
-        <p class="price"><?php echo $row['price']; ?> TL</p>
+        <p class="price"><?php echo number_format($row['price'], 2); ?> TL</p>
         <p>Renk: <strong><?php echo $row['color']; ?></strong></p>
         <form method="post" action="Shopping.php?id=<?php echo $id; ?>">
             <label>Beden</label>

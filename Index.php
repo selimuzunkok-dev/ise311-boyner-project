@@ -11,7 +11,7 @@ if (isset($_GET['logout'])) {
 
 // Log in with a user from the database
 $error = "";
-if (isset($_POST['username'])) {
+if (isset($_POST['username']) && isset($_POST['password'])) {
     $loginUsername = mysqli_real_escape_string($conn, $_POST['username']);
     $loginPassword = $_POST['password'];
     $result = mysqli_query($conn, "SELECT * FROM users WHERE username = '$loginUsername'");
