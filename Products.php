@@ -4,7 +4,7 @@ include "Config.php";
 
 // Only logged-in users can see this page
 if (!isset($_SESSION['user'])) {
-    header("Location: Index.php");
+    header("Location: Index.php#giris");
     exit;
 }
 
@@ -47,27 +47,19 @@ $count = mysqli_num_rows($result);
 <head>
     <meta charset="UTF-8">
     <title>Boyner Spor &amp; Outdoor - Ürünler</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
-<!-- Menu -->
-<div id="menu">
-    <a class="logo" href="Index.php">BOYNER</a>
-    <a href="Index.php">Ana Sayfa</a>
-    <a href="Products.php">Ürünler</a>
-    <a href="Summary.php"><img src="images/site/icon-bag.svg" alt="Sepet" width="20" height="20"> Sepet</a>
-    <a href="Index.php?logout=1">Çıkış</a>
-    <span>Hoş geldin, <?php echo $_SESSION['user']; ?></span>
-</div>
+<?php include "Header.php"; ?>
 
-<div id="content">
-    <a class="back" href="Index.php">&larr; Ana sayfaya dön</a>
-    <h1>Outdoor Ayakkabı &amp; Bot</h1>
+<main class="wrap">
+    <div class="crumb"><a href="Index.php">Anasayfa</a><span>/</span><a href="Index.php">Spor</a><span>/</span>Outdoor Ayakkabı &amp; Bot</div>
+    <h1>Outdoor Ayakkabı &amp; Bot <span>(<?php echo $count; ?> Ürün)</span></h1>
 
-    <!-- Search, filters and sorting -->
-    <form method="get" action="Products.php">
-        <input type="text" name="search" placeholder="Ürün adı veya marka" value="<?php if (isset($_GET['search'])) { echo $_GET['search']; } ?>">
+    <!-- Filters and sorting (the search text comes from the search box in the header) -->
+    <form class="filters" method="get" action="Products.php">
+        <input type="hidden" name="search" value="<?php if (isset($_GET['search'])) { echo $_GET['search']; } ?>">
         <select name="gender">
             <option value="">Cinsiyet: Tümü</option>
             <option value="Kadın" <?php if ($gender == "Kadın") { echo "selected"; } ?>>Kadın</option>
@@ -83,26 +75,26 @@ $count = mysqli_num_rows($result);
             <option value="asc" <?php if ($sort == "asc") { echo "selected"; } ?>>Fiyat: Düşükten Yükseğe</option>
             <option value="desc" <?php if ($sort == "desc") { echo "selected"; } ?>>Fiyat: Yüksekten Düşüğe</option>
         </select>
-        <input class="button" type="submit" value="Filtrele">
+        <input class="dark" type="submit" value="FİLTRELE">
     </form>
 
-    <p><?php echo $count; ?> ürün</p>
     <?php if ($count == 0) { ?>
-        <p>Ürün bulunamadı.</p>
+        <p class="empty">Ürün bulunamadı.</p>
     <?php } ?>
 
     <!-- Product cards -->
-    <?php while ($row = mysqli_fetch_assoc($result)) { ?>
-        <div class="card">
-            <a href="Shopping.php?id=<?php echo $row['id']; ?>"><img src="images/products/<?php echo $row['image1']; ?>" alt="Ürün görseli"></a>
-            <p class="brand"><?php echo $row['brand']; ?></p>
-            <p><a href="Shopping.php?id=<?php echo $row['id']; ?>"><?php echo $row['name']; ?></a></p>
-            <p class="price"><?php echo number_format($row['price'], 2); ?> TL</p>
-        </div>
-    <?php } ?>
-</div>
+    <div class="grid">
+        <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+            <a class="card" href="Shopping.php?id=<?php echo $row['id']; ?>">
+                <img src="images/products/<?php echo $row['image1']; ?>" alt="Ürün görseli">
+                <span class="info"><span class="name"><b><?php echo $row['brand']; ?></b> <?php echo $row['name']; ?></span><i class="ico">&#xe9e2;</i></span>
+                <b><?php echo number_format($row['price'], 2, ",", "."); ?> TL</b>
+            </a>
+        <?php } ?>
+    </div>
+</main>
 
-<div id="footer">ISE311 Team 1 · Atılım Üniversitesi · 2026 · Ders projesidir, Boyner ile bağlantılı değildir.</div>
+<?php include "Footer.php"; ?>
 
 </body>
 </html>

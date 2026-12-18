@@ -1,215 +1,962 @@
-/* style.css: the styles of every page of the site. */
+/* style.css: the styles of every page, copied from boyner.com.tr/spor-outdoor-x-c5. */
+
+/* Fonts: Jost for text, Boyner's icon font for the icons */
+@font-face {
+    font-family: Jost;
+    font-weight: 400;
+    src: url(fonts/jost-regular.ttf);
+}
+
+@font-face {
+    font-family: Jost;
+    font-weight: 540;
+    src: url(fonts/jost-medium.ttf);
+}
+
+@font-face {
+    font-family: Icons;
+    src: url(fonts/icomoon.ttf);
+}
+
+.ico, .ico i {
+    font-family: Icons;
+    font-style: normal;
+    line-height: 1;
+}
 
 /* Page */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
+    font-family: Jost, sans-serif;
     color: #2b2b38;
 }
 
 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+}
+
+.wrap {
+    width: calc(100% - 144px);
+    margin: 0 auto;
+}
+
+/* Header: logo, search box and icons stay on top while scrolling */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #ffffff;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    margin: -6px 20px 0 0;
+}
+
+.search {
+    flex: 0 0 calc(50% + 80px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    margin: 0 6px;
+    padding: 12px 16px;
+    border: 1px solid #bbbbbb;
+    font-size: 24px;
+}
+
+.search input {
+    flex: 1;
+    border: 0;
+    outline: none;
+    font: 14px/20px Jost;
+    letter-spacing: 0.28px;
     color: #2b2b38;
 }
 
-h1 {
-    font-size: 26px;
+.search input::placeholder {
+    color: #515151;
 }
 
-.clear {
-    clear: both;
-    padding-top: 30px;
+.icons {
+    display: flex;
+    font-size: 28px;
+    line-height: 1;
 }
 
-/* Menu */
-#menu {
-    height: 60px;
-    padding: 0 30px;
-    border-bottom: 1px solid #e5e5e5;
+.icons > a, .account {
+    position: relative;
+    margin-left: 24px;
 }
 
-#menu a {
-    float: left;
-    padding: 20px 15px;
-    font-weight: bold;
-    text-decoration: none;
+/* Account menu: opens when the mouse is on the account icon */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 46px;
+    right: 0;
+    width: 334px;
+    padding: 20px 20px 32px 20px;
+    border: 1px solid #2b2b38;
+    background-color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0.32px;
 }
 
-#menu a:hover {
-    color: #ee403d;
-}
-
-#menu img {
-    float: left;
-    margin-right: 5px;
-}
-
-#menu .logo {
-    padding: 14px 40px 14px 0;
-    font-size: 30px;
-    color: #ee403d;
-}
-
-#menu span {
-    float: right;
-    padding: 20px 0;
-}
-
-/* Page content */
-#content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px 30px;
-}
-
-.back {
-    display: block;
-    margin-bottom: 10px;
-}
-
-.half {
-    float: left;
-    width: 48%;
-    margin: 0 2% 30px 0;
-}
-
-.button {
-    padding: 10px 20px;
-    border: 0;
-    background-color: #2b2b38;
-    color: #ffffff;
-    font-size: 15px;
-    text-decoration: none;
-}
-
-.button:hover {
-    background-color: #ee403d;
-}
-
-/* Index: photos, login box and category tiles */
-.collage {
-    float: left;
-    width: 23%;
-    margin: 0 2% 2% 0;
-}
-
-.login {
-    width: 40%;
-    padding: 0 4% 20px 4%;
-    background-color: #f5f5f5;
-}
-
-.login label {
-    display: block;
-    margin-top: 10px;
-}
-
-.login input {
-    width: 90%;
-    margin: 5px 0 10px 0;
-    padding: 8px;
-}
-
-.error {
-    color: #ee403d;
-}
-
-.tile {
-    float: left;
-    width: 23%;
-    margin: 0 2% 30px 0;
-    padding-bottom: 10px;
-    background-color: #f5f5f5;
-    text-align: center;
-    text-decoration: none;
-}
-
-.tile img {
-    display: block;
+.dropdown::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
     width: 100%;
-    margin-bottom: 10px;
+    height: 12px;
 }
 
-/* Products: filter form and product cards */
-form input, form select {
-    padding: 8px;
-    font-size: 15px;
+.account:hover .dropdown {
+    display: block;
 }
 
+.dropdown p {
+    margin-top: 24px;
+}
+
+.dropdown .hello {
+    margin: 0 0 20px 0;
+    font-weight: 540;
+}
+
+.dropdown p a {
+    display: inline-block;
+    line-height: 24px;
+    margin-left: 12px;
+    padding: 4px 0;
+    box-shadow: inset 0 -2px #2c3cc2;
+    color: #2c3cc2;
+    font-weight: 540;
+}
+
+.dropdown hr {
+    margin: 24px 0 0 0;
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    line-height: 24px;
+}
+
+.row .ico {
+    font-size: 24px;
+}
+
+/* Menu: scrolls under the header, only its bottom line stays visible */
+.menubar {
+    position: sticky;
+    top: 20px;
+    z-index: 99;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #ffffff;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu a {
+    padding: 20px 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 540;
+    letter-spacing: 0.28px;
+}
+
+.menu a:hover {
+    box-shadow: inset 0 -2px #2b2b38;
+}
+
+.menu .red {
+    color: #f50909;
+}
+
+/* Breadcrumb and title */
+.crumb {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+    color: #999999;
+}
+
+.crumb a {
+    color: #515151;
+}
+
+.crumb span {
+    padding: 0 12px;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 40px;
+    line-height: 56px;
+    font-weight: 540;
+    letter-spacing: 0.8px;
+}
+
+/* Category strip */
+.categories {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px 0;
+}
+
+.categories a {
+    flex: 1;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 540;
+    letter-spacing: 0.28px;
+    text-align: center;
+}
+
+.categories img {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* Common parts of the widgets */
+.banner, .coll, .w6, .w16 {
+    padding: 72px 0;
+}
+
+.banner img, .w16 img {
+    width: 100%;
+}
+
+.title {
+    font-size: 32px;
+    line-height: 44px;
+    font-weight: 540;
+    letter-spacing: 0.64px;
+}
+
+.slider {
+    position: relative;
+}
+
+.track {
+    display: flex;
+    gap: 24px;
+    overflow: hidden;
+}
+
+.track > * {
+    flex: none;
+}
+
+.next {
+    position: absolute;
+    top: 50%;
+    right: -56px;
+    margin-top: -16px;
+    font-size: 32px;
+}
+
+.more {
+    display: inline-flex;
+    align-items: center;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 540;
+    letter-spacing: 0.32px;
+}
+
+.more .ico {
+    margin-left: 8px;
+    font-size: 20px;
+}
+
+/* Product card */
 .card {
-    float: left;
-    width: 23%;
-    height: 540px;
-    margin: 1%;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+    color: #999999;
 }
 
 .card img {
     width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
 }
 
-.card a {
-    text-decoration: none;
+.info {
+    display: flex;
+    gap: 4px;
+    margin: 18px 0 12px 0;
+    color: #515151;
 }
 
-.brand {
-    margin-bottom: 0;
-    font-weight: bold;
+.name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.price {
-    font-size: 18px;
-    font-weight: bold;
+.name b, .card b {
+    font-weight: 540;
+    color: #2b2b38;
 }
 
-/* Shopping: product photos */
-.main-photo {
+.info .ico {
+    font-size: 24px;
+    color: #2b2b38;
+}
+
+.card > b {
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.label {
+    align-self: flex-start;
+    max-width: 100%;
+    margin: 4px 0;
+    padding: 0 2px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-color: #dbfc00;
+    color: #2b2b38;
+}
+
+.label + span {
+    margin-top: 6px;
+}
+
+.card > span > b {
+    margin-left: 4px;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+/* Photo + products widget */
+.w5 {
+    display: flex;
+    gap: 24px;
+    padding: 88px 0 80px 0;
+}
+
+.w5-photo {
+    display: flex;
+    align-items: flex-end;
+    width: calc(41.667% - 14px);
+}
+
+.frame {
+    position: relative;
+    width: calc(100% - 40px);
+}
+
+.frame::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 16px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #2b2b38;
+}
+
+.frame img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.w5-products {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+}
+
+.w5 h2 {
+    font-size: 40px;
+    line-height: 56px;
+    font-weight: 540;
+    letter-spacing: 0.8px;
+}
+
+.w5 p {
+    margin: 16px 0;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0.48px;
+}
+
+.w5 .card {
+    width: calc((100% - 60px) / 3.5);
+}
+
+/* Campaign widget with a framed photo */
+.w6-box {
+    display: flex;
+    border: 10px solid rgba(0, 0, 0, 0.6);
+}
+
+.w6-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 68px;
+}
+
+.w6-text p {
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 540;
+    letter-spacing: 0.48px;
+}
+
+.w6 img {
+    width: 59%;
+    max-width: 844px;
+    aspect-ratio: 729 / 395;
+    object-fit: contain;
+}
+
+.button {
+    height: 56px;
+    margin-top: 48px;
+    padding: 16px;
+    box-shadow: inset 0 0 0 1px #2b2b38;
+}
+
+.button .ico {
+    margin-left: 16px;
+}
+
+/* Collection widget: four brand or category cards */
+.coll p {
+    margin-bottom: 4px;
+    font-size: 24px;
+    line-height: 34px;
+    letter-spacing: 0.48px;
+}
+
+.coll .title {
+    margin-bottom: 32px;
+}
+
+.coll .track a {
+    width: calc((100% - 72px) / 4);
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 540;
+    letter-spacing: 0.32px;
+}
+
+.coll img {
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+}
+
+.coll .track span {
     display: block;
-    width: 50%;
+    padding: 12px 12px 28px 12px;
+}
+
+/* Three photos */
+.w16 a {
+    width: calc((100% - 48px) / 3);
+}
+
+/* Sneaker widget on a coloured background */
+.w10 {
+    margin: 0 -72px;
+    padding: 72px;
+    background: linear-gradient(111deg, #eaecf9 30.17%, #ecfbfa 76.56%);
+}
+
+.w10 .title {
+    margin-bottom: 32px;
+}
+
+.w10 .track > * {
+    width: calc((100% - 120px) / 6);
+}
+
+.intro {
+    padding: 72px 32px;
+    background-color: #ffffff;
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.count {
+    margin-bottom: 12px;
+    font-size: 40px;
+    line-height: 58px;
+    font-weight: 540;
+    color: #2c3cc2;
+}
+
+.intro .more {
+    margin-top: 48px;
+    padding: 4px 0;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+}
+
+/* Popular searches */
+.cloud {
+    padding: 48px 0;
+    border-top: 1px solid #d0d1d3;
+    border-bottom: 1px solid #d0d1d3;
+}
+
+.cloud h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 540;
+    letter-spacing: 0.4px;
+}
+
+.cloud div {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cloud a {
+    width: 16.6%;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+}
+
+/* Footer: text, link columns and bottom line */
+.seo {
+    padding: 32px 0;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.32px;
+}
+
+.seo-text {
+    margin: 0 -12px;
+}
+
+.seo p, .seo h3 {
+    margin-bottom: 16px;
+}
+
+.seo h3 {
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 540;
+    letter-spacing: 0.48px;
+}
+
+.seo u {
+    font-weight: 540;
+}
+
+.seo .more {
+    display: flex;
+    width: max-content;
+    margin: -8px 0 0 -12px;
+    padding: 4px 0;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+}
+
+.links {
+    padding: 64px 0;
+    border-top: 1px solid #2b2b38;
+}
+
+.columns {
+    display: flex;
+    width: calc(100% - 120px);
+    margin: 0 auto;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 16.667%;
+    padding: 0 12px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0.32px;
+}
+
+.column h4, .column .b {
+    font-weight: 540;
+}
+
+.column h4 {
+    margin-bottom: 16px;
+}
+
+.column span {
+    margin-bottom: 12px;
+}
+
+.column img {
+    margin-bottom: 18px;
+}
+
+.column .b {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.column span:not(.b) + .b {
+    margin-top: 12px;
+}
+
+/* the space above KOLAY İADE */
+.column .b + .b:nth-last-child(3) {
+    margin-top: 24px;
+}
+
+.social {
+    display: flex;
+    gap: 12px;
+    padding-top: 12px;
+    font-size: 24px;
+}
+
+.bottom {
+    padding: 20px 0;
+    border-top: 1px solid #2b2b38;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+}
+
+.bottom .wrap {
+    display: flex;
+    height: 32px;
+    align-items: center;
+    gap: 24px;
+}
+
+.bottom nav {
+    display: flex;
+    gap: 48px;
+    margin: 0 105px 0 auto;
+    color: #515151;
+}
+
+/* Login window: opens with the account icon (Index.php#giris) */
+.login {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.login:target, .login.open {
+    display: flex;
+}
+
+.login-box {
+    position: relative;
+    width: 560px;
+    padding: 48px 48px 32px 48px;
+    background-color: #f7f7f7;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.login-box h2 {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 540;
+    border-bottom: 2px solid #2b2b38;
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 28px;
+}
+
+.login-box input {
+    width: 100%;
+    height: 56px;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    border: 1px solid #bbbbbb;
+    font: 14px Jost;
+}
+
+.dark, .login-box .dark {
+    display: block;
+    width: 100%;
+    height: 56px;
+    margin-bottom: 16px;
+    border: 0;
+    background-color: #2b2b38;
+    color: #ffffff;
+    font: 540 16px/56px Jost;
+    text-align: center;
+    cursor: pointer;
+}
+
+.error {
+    color: #f50909;
+}
+
+.note {
+    color: #999999;
+}
+
+/* Products.php: filters and the product grid */
+h1 span {
+    font-size: 16px;
+    font-weight: 400;
+    color: #999999;
+}
+
+.filters {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+select {
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #bbbbbb;
+    background-color: #ffffff;
+    font: 14px Jost;
+    color: #2b2b38;
+}
+
+.filters .dark {
+    width: auto;
+    height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    line-height: 48px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 24px;
+    padding: 32px 0 72px 0;
+}
+
+.empty {
+    padding: 48px 0 120px 0;
+}
+
+.empty a {
+    box-shadow: inset 0 -1px #2b2b38;
+}
+
+/* Shopping.php: photos on the left, details on the right */
+.product {
+    display: flex;
+    gap: 48px;
+    padding: 32px 0 72px 0;
+}
+
+.thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .small-photo {
-    width: 22%;
-    margin: 10px 2% 0 0;
+    width: 88px;
     border: 1px solid #e5e5e5;
+    cursor: pointer;
 }
 
 .small-photo:hover {
-    border-color: #ee403d;
+    border-color: #2b2b38;
 }
 
-/* Summary: basket table */
-table {
+.photos {
+    display: flex;
+    gap: 16px;
+    width: 55%;
+}
+
+.main-photo {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+}
+
+.details {
+    flex: 1;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0.32px;
+}
+
+.details h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 400;
+    letter-spacing: 0.48px;
+}
+
+.details h1 b {
+    font-weight: 540;
+}
+
+.price {
+    margin: 24px 0;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 540;
+}
+
+.details label {
+    display: block;
+    margin: 24px 0 8px 0;
+    font-weight: 540;
+}
+
+.details select {
     width: 100%;
+    margin-bottom: 24px;
+}
+
+.details h2 {
+    margin: 48px 0 12px 0;
+    padding-top: 24px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 540;
+}
+
+/* Summary.php: basket table and order summary */
+.basket {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px 0 72px 0;
+}
+
+table {
+    flex: 1;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
 }
 
 th, td {
-    padding: 10px;
+    padding: 16px 12px;
     border-bottom: 1px solid #e5e5e5;
     text-align: left;
+    white-space: nowrap;
+}
+
+td:nth-child(2) {
+    white-space: normal;
+}
+
+th {
+    border-bottom-color: #2b2b38;
+    font-weight: 540;
 }
 
 .basket-photo {
-    width: 70px;
+    width: 80px;
 }
 
 .amount {
-    padding: 2px 8px;
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    margin: 0 8px;
     border: 1px solid #bbbbbb;
-    text-decoration: none;
+    line-height: 26px;
+    text-align: center;
+}
+
+.delete {
+    color: #2c3cc2;
+    box-shadow: inset 0 -1px #2c3cc2;
+}
+
+.total-box {
+    width: 340px;
+    padding: 24px;
+    background-color: #f7f7f7;
+}
+
+.total-box h3 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 540;
 }
 
 .total {
+    margin: 16px 0 24px 0;
     font-size: 20px;
-    font-weight: bold;
-    text-align: right;
-}
-
-/* Footer */
-#footer {
-    clear: both;
-    margin-top: 30px;
-    padding: 20px;
-    background-color: #f5f5f5;
-    text-align: center;
-    font-size: 13px;
+    line-height: 28px;
+    font-weight: 540;
 }

@@ -9,7 +9,8 @@ Term project for ISE311 Internet Programming (Atılım University, Fall 2026). A
 | File | What it does |
 | --- | --- |
 | `Config.php` | Starts the session and connects to the database |
-| `Index.php` | Welcome page and login (users come from the database, there is no registration); `Index.php?logout=1` logs out |
+| `Index.php` | Welcome page, a copy of boyner.com.tr/spor-outdoor-x-c5; the account icon opens the login window (users come from the database, there is no registration); `Index.php?logout=1` logs out |
+| `Header.php`, `Footer.php` | Boyner header, menu and footer, included by every page |
 | `Products.php` | 30 products from the database with search, two filters (gender, category) and price sorting |
 | `Shopping.php` | One product: 3 photos, price, colour, size, description, "Sepete Ekle" |
 | `Summary.php` | The basket: increase, decrease, delete and the total price |
