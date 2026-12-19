@@ -6,7 +6,7 @@
         <a class="logo" href="Index.php"><img src="images/index/logo.svg" alt="BoynerLogo" width="176" height="24"></a>
         <form class="search" action="Products.php">
             <i class="ico">&#xea4c;</i>
-            <input type="text" name="search" placeholder="Hadi gel aradığını hızlıca bulalım..." value="<?php if (isset($_GET['search'])) { echo $_GET['search']; } ?>">
+            <input type="text" name="search" placeholder="Hadi gel aradığını hızlıca bulalım..." value="<?php if (isset($_GET['search'])) { echo htmlspecialchars($_GET['search']); } ?>">
         </form>
         <div class="icons">
             <div class="account">

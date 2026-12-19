@@ -186,6 +186,8 @@ h1, h2, h3, h4, p {
 .menu {
     display: flex;
     justify-content: space-between;
+    gap: 14px;
+    text-align: center;
 }
 
 .menu a {

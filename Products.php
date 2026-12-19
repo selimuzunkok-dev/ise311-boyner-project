@@ -59,7 +59,7 @@ $count = mysqli_num_rows($result);
 
     <!-- Filters and sorting (the search text comes from the search box in the header) -->
     <form class="filters" method="get" action="Products.php">
-        <input type="hidden" name="search" value="<?php if (isset($_GET['search'])) { echo $_GET['search']; } ?>">
+        <input type="hidden" name="search" value="<?php if (isset($_GET['search'])) { echo htmlspecialchars($_GET['search']); } ?>">
         <select name="gender">
             <option value="">Cinsiyet: Tümü</option>
             <option value="Kadın" <?php if ($gender == "Kadın") { echo "selected"; } ?>>Kadın</option>

@@ -20,8 +20,15 @@ if (mysqli_num_rows($result) == 0) {
 }
 $row = mysqli_fetch_assoc($result);
 
-// Add the selected product and size to the basket, for example key "18_38"
-if (isset($_POST['size']) && $_POST['size'] != "") {
+// Sizes of this product: women's shoes and men's shoes have different sizes
+if ($row['gender'] == "Kadın") {
+    $sizes = array(36, 37, 38, 39, 40);
+} else {
+    $sizes = array(40, 41, 42, 43, 44, 45);
+}
+
+// Add the selected product and size to the basket, for example key "18_38" (only a size from the list is accepted)
+if (isset($_POST['size']) && in_array($_POST['size'], $sizes)) {
     $size = intval($_POST['size']);
     $key = $id . "_" . $size;
     if (isset($_SESSION['basket'][$key])) {
@@ -75,19 +82,8 @@ if (isset($_POST['size']) && $_POST['size'] != "") {
                 <label>Beden</label>
                 <select name="size" required>
                     <option value="">Seç</option>
-                    <?php if ($row['gender'] == "Kadın") { ?>
-                        <option>36</option>
-                        <option>37</option>
-                        <option>38</option>
-                        <option>39</option>
-                        <option>40</option>
-                    <?php } else { ?>
-                        <option>40</option>
-                        <option>41</option>
-                        <option>42</option>
-                        <option>43</option>
-                        <option>44</option>
-                        <option>45</option>
+                    <?php foreach ($sizes as $s) { ?>
+                        <option><?php echo $s; ?></option>
                     <?php } ?>
                 </select>
                 <input class="dark" type="submit" value="SEPETE EKLE">
