@@ -206,6 +206,18 @@ h1, h2, h3, h4, p {
     color: #f50909;
 }
 
+/* Back link to the previous page */
+.back {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.back a {
+    color: #515151;
+    font-weight: 600;
+}
+
 /* Breadcrumb and title */
 .crumb {
     margin-top: 20px;

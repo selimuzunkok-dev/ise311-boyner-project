@@ -48,3 +48,20 @@
         <a href="Products.php">MARKALAR</a>
     </nav>
 </div>
+<?php
+// Back link: every page remembers the page the user came from.
+// "here" is the address of the last opened page, "back" is the page before it.
+$page = basename($_SERVER['PHP_SELF']);
+$here = $page;
+if (count($_GET) > 0) {
+    $here = $page . "?" . http_build_query($_GET);
+}
+if (isset($_SESSION['here']) && $_SESSION['page'] != $page) {
+    $_SESSION['back'] = $_SESSION['here'];
+}
+$_SESSION['here'] = $here;
+$_SESSION['page'] = $page;
+if (isset($_SESSION['back'])) {
+?>
+<div class="wrap back"><a href="<?php echo htmlspecialchars($_SESSION['back']); ?>">&lt; Geri</a></div>
+<?php } ?>
