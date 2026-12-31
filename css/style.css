@@ -512,6 +512,11 @@ h1 {
     object-fit: cover;
 }
 
+/* Photos of the season block keep their own size */
+.season img {
+    aspect-ratio: auto;
+}
+
 .coll .track span {
     display: block;
     padding: 12px 12px 28px 12px;

@@ -34,7 +34,6 @@
 </div>
 <div class="menubar">
     <nav class="wrap menu">
-        <a class="red" href="Products.php">ÇILGIN KELEBEK</a>
         <a href="Products.php">KADIN</a>
         <a href="Products.php">ERKEK</a>
         <a href="Products.php">AYAKKABI &amp; ÇANTA</a>
@@ -43,8 +42,7 @@
         <a href="Products.php">SPOR &amp; OUTDOOR</a>
         <a href="Products.php">ÇOCUK</a>
         <a href="Products.php">EV &amp; YAŞAM &amp; ELEKTRONİK</a>
-        <a href="Products.php">HEDİYE</a>
-        <a class="red" href="Products.php">OUTLET</a>
+        <a class="red" href="Products.php">OLAY KASIM</a>
         <a href="Products.php">MARKALAR</a>
     </nav>
 </div>

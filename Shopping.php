@@ -46,7 +46,7 @@ if (isset($_POST['size']) && in_array($_POST['size'], $sizes)) {
 <head>
     <meta charset="UTF-8">
     <title>Boyner Spor &amp; Outdoor - Ürün</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
     <script>
     // Show the clicked small photo as the large photo
     function showPhoto(number) {

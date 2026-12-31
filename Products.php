@@ -47,7 +47,7 @@ $count = mysqli_num_rows($result);
 <head>
     <meta charset="UTF-8">
     <title>Boyner Spor &amp; Outdoor - Ürünler</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 

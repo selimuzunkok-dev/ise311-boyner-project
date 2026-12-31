@@ -74,7 +74,7 @@ function banner($photo) {
 <head>
     <meta charset="UTF-8">
     <title>Spor</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -88,19 +88,29 @@ function banner($photo) {
     <div class="categories">
         <a href="Products.php"><img src="images/index/sneaker.jpg" alt="Sneaker">Sneaker</a>
         <a href="Products.php"><img src="images/index/dis-giyim.jpg" alt="Dış Giyim">Dış Giyim</a>
-        <a href="Products.php?category=Outdoor+Ayakkabı"><img src="images/index/outdoor-ayakkabi.jpg" alt="Outdoor Ayakkabı">Outdoor Ayakkabı</a>
+        <a href="Products.php"><img src="images/index/polar-grubu.jpg" alt="Polar Grubu">Polar Grubu</a>
+        <a href="Products.php"><img src="images/index/yagmur-grubu.jpg" alt="Yağmur Grubu">Yağmur Grubu</a>
         <a href="Products.php"><img src="images/index/kosu.jpg" alt="Koşu &amp; Antrenman">Koşu &amp; Antrenman</a>
         <a href="Products.php"><img src="images/index/esofman.jpg" alt="Eşofman Takımı">Eşofman Takımı</a>
         <a href="Products.php"><img src="images/index/sweatshirt.jpg" alt="Sweatshirt">Sweatshirt</a>
-        <a href="Products.php"><img src="images/index/polar-grubu.jpg" alt="Polar Grubu">Polar Grubu</a>
-        <a href="Products.php"><img src="images/index/yagmur-grubu.jpg" alt="Yağmur Grubu">Yağmur Grubu</a>
         <a href="Products.php"><img src="images/index/takim-sporlari.jpg" alt="Takım Sporları">Takım Sporları</a>
+        <a href="Products.php?category=Outdoor+Ayakkabı"><img src="images/index/outdoor-ayakkabi.jpg" alt="Outdoor Ayakkabı">Outdoor Ayakkabı</a>
         <a href="Products.php"><img src="images/index/spor-aksesuarlar.jpg" alt="Spor Aksesuarları">Spor Aksesuarları</a>
     </div>
 
-    <?php
-    banner("puma-banner.jpg");
+    <!-- Four photos of the season -->
+    <section class="coll season">
+        <p>Sezonun Ritmini Yakala</p>
+        <h2 class="title">Sezonun Vazgeçilmez Parçaları Boyner'de!</h2>
+        <div class="track">
+            <a href="Products.php"><img src="images/index/sezon-tshirt.jpg" alt="T-shirt &amp; Polo T-shirt"></a>
+            <a href="Products.php?category=Outdoor+Ayakkabı"><img src="images/index/sezon-outdoor-ayakkabi.jpg" alt="Outdoor Ayakkabı &amp; Trekking"></a>
+            <a href="Products.php"><img src="images/index/sezon-esofman.jpg" alt="Eşofman Takımı &amp; Sweatshirt"></a>
+            <a href="Products.php"><img src="images/index/sezon-ceket.jpg" alt="Ceket &amp; Yağmurluk"></a>
+        </div>
+    </section>
 
+    <?php
     photoProducts("outdoor-ruhu.gif", "Macera Seni Çağırıyor", "Favori Outdoor Ürünlerini Keşfet!", array(
         array("5003416685-072.jpg", "The North Face", "M YUMIORI FULL ZIP Gri Erkek Spor Mont", "6.249 TL"),
         array("5003311926-001.jpg", "Merrell", "Moab Speed 2 Gore-Tex Erkek Outdoor Ayakkabısı J037513", "12.699,99 TL", "%9 İndirim", "11.499 TL"),
