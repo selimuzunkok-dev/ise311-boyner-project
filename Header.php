@@ -47,19 +47,36 @@
     </nav>
 </div>
 <?php
-// Back link: every page remembers the page the user came from.
-// "here" is the address of the last opened page, "back" is the page before it.
+// Back link: the session keeps the addresses of the visited pages in order.
+// "< Geri" opens the page before this one with back=1, and this page leaves the list.
 $page = basename($_SERVER['PHP_SELF']);
+$query = $_GET;
+unset($query['back']);
 $here = $page;
-if (count($_GET) > 0) {
-    $here = $page . "?" . http_build_query($_GET);
+if (count($query) > 0) {
+    $here = $page . "?" . http_build_query($query);
 }
-if (isset($_SESSION['here']) && $_SESSION['page'] != $page) {
-    $_SESSION['back'] = $_SESSION['here'];
+if (!isset($_SESSION['history'])) {
+    $_SESSION['history'] = array();
 }
-$_SESSION['here'] = $here;
-$_SESSION['page'] = $page;
-if (isset($_SESSION['back'])) {
+$last = count($_SESSION['history']) - 1;
+if (isset($_GET['back']) && $last > 0 && $_SESSION['history'][$last - 1] == $here) {
+    // The user came with the back link: remove the page that was left
+    array_pop($_SESSION['history']);
+} elseif ($last >= 0 && explode("?", $_SESSION['history'][$last])[0] == $page) {
+    // Same page again (for example with another filter): keep only the new address
+    $_SESSION['history'][$last] = $here;
+} else {
+    $_SESSION['history'][] = $here;
+}
+$last = count($_SESSION['history']) - 1;
+if ($last > 0) {
+    $back = $_SESSION['history'][$last - 1];
+    if (strpos($back, "?") === false) {
+        $back = $back . "?back=1";
+    } else {
+        $back = $back . "&back=1";
+    }
 ?>
-<div class="wrap back"><a href="<?php echo htmlspecialchars($_SESSION['back']); ?>">&lt; Geri</a></div>
+<div class="wrap back"><a href="<?php echo htmlspecialchars($back); ?>">&lt; Geri</a></div>
 <?php } ?>
