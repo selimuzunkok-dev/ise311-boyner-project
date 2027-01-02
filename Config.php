@@ -2,6 +2,18 @@
 // Config.php: starts the session and connects to the MySQL database.
 session_start();
 
+// Every value sent to the pages must be a text: an address like ?search[]=a is ignored
+foreach ($_GET as $name => $value) {
+    if (is_array($value)) {
+        unset($_GET[$name]);
+    }
+}
+foreach ($_POST as $name => $value) {
+    if (is_array($value)) {
+        unset($_POST[$name]);
+    }
+}
+
 $servername = "localhost";
 $username = "root";
 $password = "";
