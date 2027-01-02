@@ -34,8 +34,8 @@
 </div>
 <div class="menubar">
     <nav class="wrap menu">
-        <a href="Products.php">KADIN</a>
-        <a href="Products.php">ERKEK</a>
+        <a href="Products.php?gender=Kadın">KADIN</a>
+        <a href="Products.php?gender=Erkek">ERKEK</a>
         <a href="Products.php">AYAKKABI &amp; ÇANTA</a>
         <a href="Products.php">KOZMETİK</a>
         <a href="Products.php">SAAT &amp; AKSESUAR</a>
